@@ -16,9 +16,12 @@ contract DeployRaffle is Script {
         HelperConfig.NetworkConfig memory networkConfig = helperConfig.getConfig();
         if (networkConfig.subId == 0) {
             CreateSubscription createSubscription = new CreateSubscription();
-            networkConfig.subId = createSubscription.createSubscription(networkConfig.vrfCoordinator, networkConfig.account);
+            networkConfig.subId =
+                createSubscription.createSubscription(networkConfig.vrfCoordinator, networkConfig.account);
             FundSubscription fundSubscription = new FundSubscription();
-            fundSubscription.fundSubscription(networkConfig.vrfCoordinator, networkConfig.subId, networkConfig.link, networkConfig.account);
+            fundSubscription.fundSubscription(
+                networkConfig.vrfCoordinator, networkConfig.subId, networkConfig.link, networkConfig.account
+            );
         }
         vm.startBroadcast(networkConfig.account);
         Raffle raffle = new Raffle(
@@ -31,7 +34,9 @@ contract DeployRaffle is Script {
         );
         vm.stopBroadcast();
         AddConsumer addConsumer = new AddConsumer();
-        addConsumer.addConsumer(address(raffle), networkConfig.vrfCoordinator, networkConfig.subId, networkConfig.account);
+        addConsumer.addConsumer(
+            address(raffle), networkConfig.vrfCoordinator, networkConfig.subId, networkConfig.account
+        );
         return (raffle, helperConfig);
     }
 }

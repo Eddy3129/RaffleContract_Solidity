@@ -19,11 +19,11 @@ contract EnterRaffle is Script {
         console.log("Entering raffle at address: ", raffleAddress);
         console.log("With entrance fee: ", entranceFee);
         console.log("Using account: ", account);
-        
+
         vm.startBroadcast(account);
         Raffle(payable(raffleAddress)).enterRaffle{value: entranceFee}();
         vm.stopBroadcast();
-        
+
         console.log("Successfully entered the raffle!");
     }
 

@@ -191,18 +191,23 @@ contract RaffleTest is Test, CodeConstants {
         assert(uint256(raffleState) == 1); // CALCULATING = 1
     }
     //fuzz testing: random values for testing
-    function testFulfillRandomWordsCanOnlyBeCalledAfterPerformUpkeep(uint256 randomRequestId) public raffleEntered skipFork{
+
+    function testFulfillRandomWordsCanOnlyBeCalledAfterPerformUpkeep(uint256 randomRequestId)
+        public
+        raffleEntered
+        skipFork
+    {
         // Arrange / Act / Assert
         vm.expectRevert(VRFCoordinatorV2_5Mock.InvalidRequest.selector);
         VRFCoordinatorV2_5Mock(vrfCoordinator).fulfillRandomWords(randomRequestId, address(raffle));
     }
 
-    function testFulfilRandomWordsPicksAWinnerAndResetsAndSendMoney() public raffleEntered skipFork{
+    function testFulfilRandomWordsPicksAWinnerAndResetsAndSendMoney() public raffleEntered skipFork {
         // Arrange
         uint256 additionalEntrants = 5;
         uint256 startingIndex = 1;
         for (uint256 i = startingIndex; i < startingIndex + additionalEntrants; i++) {
-            address player = address(uint160(i)); 
+            address player = address(uint160(i));
             hoax(player, 1 ether);
             raffle.enterRaffle{value: entranceFee}();
         }
@@ -219,7 +224,7 @@ contract RaffleTest is Test, CodeConstants {
         Raffle.RaffleState raffleState = raffle.getRaffleState();
         uint256 endingTimestamp = raffle.getLastTimestamp();
         // uint256 prize = entranceFee * (additionalEntrants + 1);
-        
+
         // Check that a winner was picked (not zero address)
         assert(recentWinner != address(0));
         // Check that raffle state is reset to OPEN

@@ -117,7 +117,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
         bool timeHasPassed = (block.timestamp - s_lastTimestamp >= INTERVAL);
         bool hasPlayers = (s_players.length > 0);
         bool isOpen = (s_raffleState == RaffleState.OPEN);
-        
+
         if (!timeHasPassed) {
             revert Raffle__NotEnoughTimePassed();
         }
@@ -141,7 +141,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
     }
 
     //CEI: Check, Effects, Interactions
-    function fulfillRandomWords(uint256 /* requestId */, uint256[] calldata randomWords) internal override {
+    function fulfillRandomWords(uint256, /* requestId */ uint256[] calldata randomWords) internal override {
         //Effect (State Changes)
         uint256 indexOfWinner = randomWords[0] % s_players.length;
         address payable winner = s_players[indexOfWinner];
